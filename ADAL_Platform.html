@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عَضَل | ADAL - منصتك الرياضية والغذائية لبناء العضلات والقوة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #090d0a;
+            color: #e2e8f0;
+        }
+        .neon-border {
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .neon-border:hover {
+            border-color: #10b981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+        }
+        .card-bg {
+            background-color: #111814;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-[#0d130f] border-b border-emerald-900/50 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-black font-black text-2xl shadow-lg shadow-emerald-500/30">
+                        ع
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-black text-2xl text-white">عَضَل</span>
+                        <span class="font-black text-xs tracking-widest text-emerald-400">ADAL</span>
+                    </div>
+                </div>
+                <div class="flex space-x-reverse space-x-2 sm:space-x-4">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-2 rounded-lg text-sm font-bold bg-emerald-500 text-black transition">لوحة التحكم</button>
+                    <button onclick="switchTab('workouts')" id="tab-workouts" class="tab-btn px-3 py-2 rounded-lg text-sm font-bold text-gray-300 hover:text-emerald-400 transition">التمارين</button>
+                    <button onclick="switchTab('nutrition')" id="tab-nutrition" class="tab-btn px-3 py-2 rounded-lg text-sm font-bold text-gray-300 hover:text-emerald-400 transition">التغذية</button>
+                    <button onclick="switchTab('progress')" id="tab-progress" class="tab-btn px-3 py-2 rounded-lg text-sm font-bold text-gray-300 hover:text-emerald-400 transition">التقدم</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- SECTION 1: DASHBOARD -->
+        <div id="section-dashboard" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="card-bg neon-border rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                <div class="z-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold mb-3 border border-emerald-500/30">
+                        هدف المرحلة: تضخيم عضلي صافي + زيادة القوة
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-white mb-2">أهلاً بك في منصتك التدريبية</h1>
+                    <p class="text-gray-400 max-w-xl">الانضباط اليومي هو الفارق بين التمني والنتائج. تتبع سعراتك، التزم بأوزانك، وسجل تطورك أسبوعاً بعد أسبوع.</p>
+                </div>
+                <div class="flex gap-4 z-10">
+                    <button onclick="switchTab('workouts')" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold transition neon-glow">
+                        ابدأ تمرين اليوم
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="card-bg neon-border rounded-2xl p-5">
+                    <div class="text-gray-400 text-sm font-semibold mb-1">الوزن الحالي</div>
+                    <div class="flex items-end justify-between">
+                        <span id="dash-weight" class="text-3xl font-black text-white">72.0 <span class="text-base font-normal text-emerald-400">كجم</span></span>
+                        <span class="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">محدث</span>
+                    </div>
+                </div>
+                <div class="card-bg neon-border rounded-2xl p-5">
+                    <div class="text-gray-400 text-sm font-semibold mb-1">السعرات المستهدفة</div>
+                    <div class="flex items-end justify-between">
+                        <span id="dash-calories" class="text-3xl font-black text-white">2,650 <span class="text-base font-normal text-emerald-400">سعرة</span></span>
+                        <span class="text-xs text-gray-400">فائض بناء</span>
+                    </div>
+                </div>
+                <div class="card-bg neon-border rounded-2xl p-5">
+                    <div class="text-gray-400 text-sm font-semibold mb-1">البروتين اليومي</div>
+                    <div class="flex items-end justify-between">
+                        <span id="dash-protein" class="text-3xl font-black text-white">155 <span class="text-base font-normal text-emerald-400">جم</span></span>
+                        <span class="text-xs text-emerald-400">~2.1 جم/كجم</span>
+                    </div>
+                </div>
+                <div class="card-bg neon-border rounded-2xl p-5">
+                    <div class="text-gray-400 text-sm font-semibold mb-1">إنجاز تمارين الأسبوع</div>
+                    <div class="flex items-end justify-between">
+                        <span id="dash-workout-rate" class="text-3xl font-black text-emerald-400">0%</span>
+                        <span id="dash-workout-count" class="text-xs text-gray-400">0 / 5 أيام</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Water & Quick Habits -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Water Tracker -->
+                <div class="card-bg neon-border rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">متتبع شرب الماء اليومي</h3>
+                            <p class="text-sm text-gray-400">الهدف: 3.5 لتر (14 كوب) لدعم الاستشفاء العضلي</p>
+                        </div>
+                        <span id="water-text" class="text-2xl font-black text-emerald-400">0 / 14</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-3 mb-5 overflow-hidden">
+                        <div id="water-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="addWater(1)" class="flex-1 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 hover:text-black text-emerald-400 border border-emerald-500/40 font-bold transition">+ كوب ماء (250 مل)</button>
+                        <button onclick="resetWater()" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-bold transition">تصفير</button>
+                    </div>
+                </div>
+
+                <!-- Today's Focus -->
+                <div class="card-bg neon-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">قواعد القوة الذهبية</h3>
+                        <ul class="space-y-2.5 text-sm text-gray-300">
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> الزيادة التدريجية (Progressive Overload): زد الوزن أو التكرارات أسبوعياً.</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> النوم العميق من 7 إلى 8 ساعات لبناء الألياف العضلية.</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> تناول وجبة غنية بالبروتين والكارب خلال ساعة بعد التمرين.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: WORKOUTS -->
+        <div id="section-workouts" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-white">برنامج التدريب الأسبوعي (قوة + تضخيم)</h2>
+                    <p class="text-gray-400 text-sm">اختر اليوم التدريبي، استخدم مؤقت الراحة، وحدد الأيام المكتملة.</p>
+                </div>
+                <!-- Rest Timer Widget -->
+                <div class="card-bg neon-border rounded-xl px-4 py-3 flex items-center gap-4">
+                    <div>
+                        <div class="text-xs text-gray-400">مؤقت الراحة بين الجولات</div>
+                        <div id="timer-display" class="text-2xl font-black text-emerald-400 font-mono">01:30</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="startTimer(60)" class="px-2.5 py-1.5 rounded bg-gray-800 hover:bg-emerald-500 hover:text-black text-xs font-bold transition">60ث</button>
+                        <button onclick="startTimer(90)" class="px-2.5 py-1.5 rounded bg-gray-800 hover:bg-emerald-500 hover:text-black text-xs font-bold transition">90ث</button>
+                        <button onclick="startTimer(180)" class="px-2.5 py-1.5 rounded bg-gray-800 hover:bg-emerald-500 hover:text-black text-xs font-bold transition">3د</button>
+                        <button onclick="stopTimer()" class="px-2.5 py-1.5 rounded bg-red-900/40 text-red-400 hover:bg-red-600 hover:text-white text-xs font-bold transition">إيقاف</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day Selector -->
+            <div class="flex flex-wrap gap-2" id="workout-days-nav"></div>
+
+            <!-- Active Workout Card -->
+            <div class="card-bg neon-border rounded-2xl p-6" id="workout-detail-container"></div>
+        </div>
+
+        <!-- SECTION 3: NUTRITION -->
+        <div id="section-nutrition" class="hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Macro Calculator -->
+                <div class="card-bg neon-border rounded-2xl p-6 lg:col-span-1">
+                    <h2 class="text-xl font-black text-white mb-4">حاسبة السعرات والماكروز</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">الوزن (كجم)</label>
+                            <input type="number" id="calc-weight" value="72" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">الطول (سم)</label>
+                            <input type="number" id="calc-height" value="164" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">العمر (سنة)</label>
+                            <input type="number" id="calc-age" value="16" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">مستوى النشاط</label>
+                            <select id="calc-activity" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                                <option value="1.55" selected>متوسط (تمرين 4-5 أيام/أسبوع)</option>
+                                <option value="1.375">خفيف (تمرين 1-3 أيام/أسبوع)</option>
+                                <option value="1.725">عالي (تمرين يومي + رياضة)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">الهدف</label>
+                            <select id="calc-goal" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                                <option value="300" selected>تضخيم عضلي نظيف (+300 سعرة)</option>
+                                <option value="0">ثبات وزن وإعادة تشكيل الجسم</option>
+                                <option value="-350">تنشيف وخسارة دهون (-350 سعرة)</option>
+                            </select>
+                        </div>
+                        <button onclick="calculateMacros()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black transition">
+                            احسب وحدث لوحة التحكم
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Macro Results & Meal Plan -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="card-bg neon-border rounded-xl p-4 text-center">
+                            <div class="text-xs text-gray-400">السعرات</div>
+                            <div id="res-cal" class="text-2xl font-black text-emerald-400 mt-1">2650</div>
+                        </div>
+                        <div class="card-bg neon-border rounded-xl p-4 text-center">
+                            <div class="text-xs text-gray-400">بروتين (جم)</div>
+                            <div id="res-pro" class="text-2xl font-black text-white mt-1">158</div>
+                        </div>
+                        <div class="card-bg neon-border rounded-xl p-4 text-center">
+                            <div class="text-xs text-gray-400">كاربوهيدرات (جم)</div>
+                            <div id="res-carb" class="text-2xl font-black text-white mt-1">340</div>
+                        </div>
+                        <div class="card-bg neon-border rounded-xl p-4 text-center">
+                            <div class="text-xs text-gray-400">دهون صحية (جم)</div>
+                            <div id="res-fat" class="text-2xl font-black text-white mt-1">73</div>
+                        </div>
+                    </div>
+
+                    <!-- Sample High Protein Meals -->
+                    <div class="card-bg neon-border rounded-2xl p-6">
+                        <h3 class="text-xl font-black text-white mb-4">نموذج وجبات يومي عالي البروتين</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-[#090d0a] border border-emerald-900/40">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-emerald-400">الوجبة 1: الإفطار البنائي</span>
+                                    <span class="text-xs text-gray-400">~620 سعرة | 38 جم بروتين</span>
+                                </div>
+                                <p class="text-sm text-gray-300">4 بيضات كاملة + شريحتين خبز أسمر + حبة طماطم وخيار + كوب حليب قليل الدسم.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-[#090d0a] border border-emerald-900/40">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-emerald-400">الوجبة 2: الغداء (طاقة وبناء)</span>
+                                    <span class="text-xs text-gray-400">~780 سعرة | 52 جم بروتين</span>
+                                </div>
+                                <p class="text-sm text-gray-300">200 جم صدر دجاج مشوي أو سمك + كوب ونصف أرز أبيض أو بسمتي + سلطة خضراء بزيت الزيتون.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-[#090d0a] border border-emerald-900/40">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-emerald-400">الوجبة 3: سموذي القوة بعد التمرين</span>
+                                    <span class="text-xs text-gray-400">~550 سعرة | 30 جم بروتين</span>
+                                </div>
+                                <p class="text-sm text-gray-300">60 جم شوفان + حبة موز + كوب حليب قليل الدسم + ملعقة صغيرة عسل طبيعي + ملعقة زبدة فول سوداني.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-[#090d0a] border border-emerald-900/40">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-emerald-400">الوجبة 4: العشاء (استشفاء ليلي)</span>
+                                    <span class="text-xs text-gray-400">~520 سعرة | 40 جم بروتين</span>
+                                </div>
+                                <p class="text-sm text-gray-300">علبة تونة مصفاة أو 150 جم لحم مفروم قليل الدهن + بطاطس مشوية + زبادي يوناني.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: PROGRESS -->
+        <div id="section-progress" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Log Weight Form -->
+                <div class="card-bg neon-border rounded-2xl p-6">
+                    <h2 class="text-xl font-black text-white mb-4">تسجيل قياس جديد</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">التاريخ</label>
+                            <input type="date" id="log-date" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">الوزن (كجم)</label>
+                            <input type="number" step="0.1" id="log-weight" placeholder="مثال: 72.5" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">ملاحظة (تطور الأوزان / القياسات)</label>
+                            <input type="text" id="log-note" placeholder="مثال: زيادة 5 كجم في البنش برس" class="w-full bg-[#090d0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <button onclick="addWeightLog()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black transition">
+                            حفظ السجل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chart & History -->
+                <div class="lg:col-span-2 card-bg neon-border rounded-2xl p-6 space-y-6">
+                    <h3 class="text-xl font-black text-white">منحنى تطور الوزن</h3>
+                    <div class="h-64">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-sm">
+                            <thead>
+                                <tr class="border-b border-emerald-900/50 text-emerald-400">
+                                    <th class="py-2">التاريخ</th>
+                                    <th class="py-2">الوزن</th>
+                                    <th class="py-2">ملاحظات</th>
+                                    <th class="py-2">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weight-history-body" class="divide-y divide-gray-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-emerald-900/40 py-6 text-center text-xs text-gray-500">
+        منصة عَضَل (ADAL) &copy; 2026 - منصتك الشخصية لبناء العضلات والقوة البدنية
+    </footer>
+
+    <script>
+        // --- DATA & STATE ---
+        const workoutsData = [
+            {
+                id: 'push',
+                title: 'اليوم 1: دفع (صدر، أكتاف، ترايسبس)',
+                focus: 'قوة الدفع العلوي وتضخيم الصدر والكتف الأمامي',
+                exercises: [
+                    { name: 'بنش برس مستوي بالبار (Barbell Bench Press)', sets: '4 جولات', reps: '6-8 تكرارات (وزن ثقيل)' },
+                    { name: 'بنش برس مائل بالدمبل (Incline Dumbbell Press)', sets: '3 جولات', reps: '8-10 تكرارات' },
+                    { name: 'ضغط أكتاف علوي بالبار أو الدمبل (Overhead Press)', sets: '4 جولات', reps: '8-10 تكرارات' },
+                    { name: 'رفرفة جانبي بالدمبل (Lateral Raises)', sets: '4 جولات', reps: '12-15 تكرار' },
+                    { name: 'ترايسبس بوش داون بالحبل (Tricep Rope Pushdown)', sets: '3 جولات', reps: '10-12 تكرار' }
+                ]
+            },
+            {
+                id: 'pull',
+                title: 'اليوم 2: سحب (ظهر، بايسبس، كتف خلفي)',
+                focus: 'بناء عرض وكثافة الظهر وقوة السحب',
+                exercises: [
+                    { name: 'ديدليفت تقليدي أو روماني (Deadlift / RDL)', sets: '4 جولات', reps: '5-6 تكرارات (قوة قصوى)' },
+                    { name: 'سحب عالي أمامي واسع (Lat Pulldown)', sets: '4 جولات', reps: '8-10 تكرارات' },
+                    { name: 'تجديف بالبار منحني (Barbell Row)', sets: '3 جولات', reps: '8-10 تكرارات' },
+                    { name: 'سحب للوجه بالحبل (Face Pulls)', sets: '3 جولات', reps: '12-15 تكرار' },
+                    { name: 'بايسبس كيرل بالبار المتعرج (EZ-Bar Curl)', sets: '3 جولات', reps: '10-12 تكرار' }
+                ]
+            },
+            {
+                id: 'legs',
+                title: 'اليوم 3: أرجل وبطن (قوة الجزء السفلي)',
+                focus: 'تحفيز هرمونات البناء وزيادة القوة الكلية',
+                exercises: [
+                    { name: 'سكوات بالبار (Barbell Back Squat)', sets: '4 جولات', reps: '6-8 تكرارات' },
+                    { name: 'دفع الأرجل بالجهاز (Leg Press)', sets: '3 جولات', reps: '10-12 تكرار' },
+                    { name: 'مرجحة أرجل خلفي (Hamstring Curl)', sets: '3 جولات', reps: '10-12 تكرار' },
+                    { name: 'سمانة واقف (Standing Calf Raises)', sets: '4 جولات', reps: '15 تكرار' },
+                    { name: 'تمرين البلانك (Plank) + رفع الأرجل', sets: '3 جولات', reps: '60 ثانية' }
+                ]
+            },
+            {
+                id: 'upper',
+                title: 'اليوم 4: علوي شامل (تضخيم وضخ دم)',
+                focus: 'تحفيز إضافي للجزء العلوي بأوزان متوسطة وتحكم عالي',
+                exercises: [
+                    { name: 'عقلة بقبضة متوسطة (Pull-Ups)', sets: '4 جولات', reps: 'أقصى تكرار' },
+                    { name: 'متوازي للصدر والترايسبس (Dips)', sets: '3 جولات', reps: '8-12 تكرار' },
+                    { name: 'تجديف بالدمبل الفردي (Single-Arm Dumbbell Row)', sets: '3 جولات', reps: '10 تكرارات لكل يد' },
+                    { name: 'بايسبس مطرقة (Hammer Curls) + ترايسبس علوي', sets: '3 جولات', reps: '12 تكرار (سوبر ست)' }
+                ]
+            },
+            {
+                id: 'home',
+                title: 'اليوم 5: تمارين منزلية / كاليسثنكس (بدون معدات)',
+                focus: 'تحمل عضلي، تحكم بالجسم، وتقوية الجذع',
+                exercises: [
+                    { name: 'ضغط عادي وضغط مائل للأعلى (Push-ups & Pike Push-ups)', sets: '4 جولات', reps: '15-20 تكرار' },
+                    { name: 'ضغط ضيق للترايسبس (Diamond Push-ups)', sets: '3 جولات', reps: '10-15 تكرار' },
+                    { name: 'سكوات بلغاري بوزن الجسم (Bulgarian Split Squats)', sets: '4 جولات', reps: '12 تكرار لكل رجل' },
+                    { name: 'بلانك جانبي وأمامي (Core Plank Circuit)', sets: '3 جولات', reps: '60-90 ثانية' }
+                ]
+            }
+        ];
+
+        let state = JSON.parse(localStorage.getItem('adal_platform_state')) || {
+            water: 0,
+            completedWorkouts: [],
+            activeWorkoutId: 'push',
+            calories: 2650,
+            protein: 158,
+            carbs: 340,
+            fats: 73,
+            weightLogs: [
+                { date: '2026-10-01', weight: 70.5, note: 'بداية خطة التضخيم' },
+                { date: '2026-11-01', weight: 71.4, note: 'تحسن ملحوظ في الأوزان' },
+                { date: '2026-12-01', weight: 72.0, note: 'ثبات ممتاز وزيادة قوة' }
+            ]
+        };
+
+        function saveState() {
+            localStorage.setItem('adal_platform_state', JSON.stringify(state));
+            updateDashboard();
+        }
+
+        // --- NAVIGATION ---
+        function switchTab(tabName) {
+            ['dashboard', 'workouts', 'nutrition', 'progress'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('bg-emerald-500', 'text-black');
+                btn.classList.add('text-gray-300');
+            });
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('bg-emerald-500', 'text-black');
+            activeBtn.classList.remove('text-gray-300');
+
+            if (tabName === 'progress') renderChart();
+        }
+
+        // --- DASHBOARD & WATER ---
+        function updateDashboard() {
+            const latestWeight = state.weightLogs.length > 0 ? state.weightLogs[state.weightLogs.length - 1].weight : 72.0;
+            document.getElementById('dash-weight').innerHTML = `${latestWeight} <span class="text-base font-normal text-emerald-400">كجم</span>`;
+            document.getElementById('dash-calories').innerHTML = `${state.calories.toLocaleString()} <span class="text-base font-normal text-emerald-400">سعرة</span>`;
+            document.getElementById('dash-protein').innerHTML = `${state.protein} <span class="text-base font-normal text-emerald-400">جم</span>`;
+
+            const rate = Math.round((state.completedWorkouts.length / workoutsData.length) * 100);
+            document.getElementById('dash-workout-rate').textContent = `${rate}%`;
+            document.getElementById('dash-workout-count').textContent = `${state.completedWorkouts.length} / ${workoutsData.length} أيام`;
+
+            document.getElementById('water-text').textContent = `${state.water} / 14`;
+            const waterPct = Math.min((state.water / 14) * 100, 100);
+            document.getElementById('water-bar').style.width = `${waterPct}%`;
+        }
+
+        function addWater(cups) {
+            state.water = Math.min(state.water + cups, 20);
+            saveState();
+        }
+
+        function resetWater() {
+            state.water = 0;
+            saveState();
+        }
+
+        // --- WORKOUTS & TIMER ---
+        function renderWorkouts() {
+            const nav = document.getElementById('workout-days-nav');
+            nav.innerHTML = workoutsData.map(w => {
+                const isActive = w.id === state.activeWorkoutId;
+                const isDone = state.completedWorkouts.includes(w.id);
+                return `
+                    <button onclick="selectWorkout('${w.id}')" class="px-4 py-2 rounded-xl text-sm font-bold border transition flex items-center gap-2 ${isActive ? 'bg-emerald-500 text-black border-emerald-500' : 'card-bg text-gray-300 border-emerald-900/50 hover:border-emerald-500'}">
+                        <span>${w.title.split(':')[0]}</span>
+                        ${isDone ? '<span class="text-xs px-1.5 py-0.5 rounded-full bg-black/30">✓</span>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const activeW = workoutsData.find(w => w.id === state.activeWorkoutId);
+            const isDone = state.completedWorkouts.includes(activeW.id);
+
+            document.getElementById('workout-detail-container').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-emerald-900/40">
+                    <div>
+                        <h3 class="text-xl font-black text-white">${activeW.title}</h3>
+                        <p class="text-sm text-emerald-400 mt-1">${activeW.focus}</p>
+                    </div>
+                    <button onclick="toggleWorkoutComplete('${activeW.id}')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition ${isDone ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500' : 'bg-emerald-500 text-black hover:bg-emerald-400'}">
+                        ${isDone ? '✓ تم إنجاز هذا التمرين' : 'تحديد كمكتمل'}
+                    </button>
+                </div>
+                <div class="mt-5 space-y-3">
+                    ${activeW.exercises.map((ex, idx) => `
+                        <div class="p-4 rounded-xl bg-[#090d0a] border border-emerald-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold text-sm flex items-center justify-center border border-emerald-500/30">${idx + 1}</span>
+                                <span class="font-bold text-white">${ex.name}</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs">
+                                <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold">${ex.sets}</span>
+                                <span class="px-3 py-1 rounded-lg bg-gray-800 text-gray-300 font-semibold">${ex.reps}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectWorkout(id) {
+            state.activeWorkoutId = id;
+            renderWorkouts();
+        }
+
+        function toggleWorkoutComplete(id) {
+            if (state.completedWorkouts.includes(id)) {
+                state.completedWorkouts = state.completedWorkouts.filter(item => item !== id);
+            } else {
+                state.completedWorkouts.push(id);
+            }
+            saveState();
+            renderWorkouts();
+        }
+
+        let timerInterval;
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            let remaining = seconds;
+            updateTimerDisplay(remaining);
+            timerInterval = setInterval(() => {
+                remaining--;
+                updateTimerDisplay(remaining);
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer-display').textContent = "انطلق!";
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            document.getElementById('timer-display').textContent = "01:30";
+        }
+
+        function updateTimerDisplay(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+
+        // --- NUTRITION CALCULATOR ---
+        function calculateMacros() {
+            const w = parseFloat(document.getElementById('calc-weight').value) || 72;
+            const h = parseFloat(document.getElementById('calc-height').value) || 164;
+            const a = parseFloat(document.getElementById('calc-age').value) || 16;
+            const act = parseFloat(document.getElementById('calc-activity').value) || 1.55;
+            const goal = parseFloat(document.getElementById('calc-goal').value) || 300;
+
+            const bmr = (10 * w) + (6.25 * h) - (5 * a) + 5;
+            const tdee = Math.round((bmr * act) + goal);
+            const protein = Math.round(w * 2.2);
+            const fats = Math.round((tdee * 0.25) / 9);
+            const carbs = Math.round((tdee - (protein * 4) - (fats * 9)) / 4);
+
+            state.calories = tdee;
+            state.protein = protein;
+            state.carbs = carbs;
+            state.fats = fats;
+            saveState();
+
+            document.getElementById('res-cal').textContent = tdee;
+            document.getElementById('res-pro').textContent = protein;
+            document.getElementById('res-carb').textContent = carbs;
+            document.getElementById('res-fat').textContent = fats;
+        }
+
+        // --- PROGRESS TRACKER & CHART ---
+        let chartInstance = null;
+        function renderWeightLogs() {
+            const tbody = document.getElementById('weight-history-body');
+            tbody.innerHTML = state.weightLogs.map((log, index) => `
+                <tr>
+                    <td class="py-3 text-gray-300">${log.date}</td>
+                    <td class="py-3 font-bold text-emerald-400">${log.weight} كجم</td>
+                    <td class="py-3 text-gray-400">${log.note || '-'}</td>
+                    <td class="py-3">
+                        <button onclick="deleteWeightLog(${index})" class="text-xs text-red-400 hover:underline">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function addWeightLog() {
+            const date = document.getElementById('log-date').value;
+            const weight = parseFloat(document.getElementById('log-weight').value);
+            const note = document.getElementById('log-note').value;
+            if (!date || !weight) return alert('يرجى إدخال التاريخ والوزن');
+
+            state.weightLogs.push({ date, weight, note });
+            state.weightLogs.sort((a, b) => new Date(a.date) - new Date(b.date));
+            saveState();
+            renderWeightLogs();
+            renderChart();
+            document.getElementById('log-weight').value = '';
+            document.getElementById('log-note').value = '';
+        }
+
+        function deleteWeightLog(index) {
+            state.weightLogs.splice(index, 1);
+            saveState();
+            renderWeightLogs();
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('weightChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: state.weightLogs.map(l => l.date),
+                    datasets: [{
+                        label: 'الوزن (كجم)',
+                        data: state.weightLogs.map(l => l.weight),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#10b981',
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e2e8f0', font: { family: 'Cairo' } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        }
+
+        // Initialize App
+        document.getElementById('log-date').valueAsDate = new Date();
+        updateDashboard();
+        renderWorkouts();
+        renderWeightLogs();
+    </script>
+</body>
+</html>
